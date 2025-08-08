@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <template id="report_coupon_extend" inherit_id="coupon.report_coupon">
+            <xpath expr="//h1[1]" position="replace">
+                <h1 t-if="o.program_id.discount_type == 'fixed_amount' and o.program_id.fixed_price_per_coupon" style="font-size: 55px; color: #875A7B">
+                    <strong>
+                        <span t-field="o.discount_amount"
+                              t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.program_id.currency_id}"/>
+                    </strong>
+                </h1>
+                <h1 t-if="o.program_id.discount_type == 'fixed_amount' and not o.program_id.fixed_price_per_coupon" style="font-size: 55px; color: #875A7B">
+                    <strong>
+                        <span t-field="o.program_id.discount_fixed_amount"
+                              t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.program_id.currency_id}"/>
+                    </strong>
+                </h1>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

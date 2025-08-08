@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="coupon_program_fixed_price_form_inherit" model="ir.ui.view">
+            <field name="name">coupon.program.fixed.price.form</field>
+            <field name="model">coupon.program</field>
+            <field name="inherit_id" ref="coupon.coupon_program_view_form_common"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='rule_products_domain']" position="before">
+                    <field name="fixed_price_per_coupon" widget="boolean_toggle"/>
+                    <field name="discount_fixed_percentage" widget="percentage" />
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

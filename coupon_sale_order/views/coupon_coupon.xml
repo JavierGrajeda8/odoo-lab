@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="coupon_fixed_amount_form_inherit" model="ir.ui.view">
+            <field name="name">coupon.coupon.fixed.amount.form</field>
+            <field name="model">coupon.coupon</field>
+            <field name="inherit_id" ref="coupon.coupon_view_form"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='code']" position="after">
+                    <field name="discount_amount" widget="monetary"/>
+                    <field name="origin_order_id" widget="many2one"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="coupon_fixed_amount_tree_inherit" model="ir.ui.view">
+            <field name="name">coupon.coupon.fixed.amount.tree</field>
+            <field name="model">coupon.coupon</field>
+            <field name="inherit_id" ref="coupon.coupon_view_tree"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="discount_amount" widget="monetary"/>
+                    <field name="origin_order_id" widget="many2one"/>
+                    <field name="sales_order_id" widget="many2one"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

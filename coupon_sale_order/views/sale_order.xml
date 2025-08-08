@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="sale_order_coupon_form_inherit" model="ir.ui.view">
+            <field name="name">sale_order_coupon.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_quotation_send'][last()]" position="after">
+                    <field name="coupon_count" invisible="1"/>
+                    <button name="action_generate_coupon" type="object" string="Generar Cupón" class="btn-primary"
+                    invisible="(state not in ['sale', 'done']) | (coupon_count > 0)"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
